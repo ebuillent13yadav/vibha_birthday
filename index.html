@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🐷 Happy Birthday Vibha! (Official Piggy HQ)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Floating background stickers -->
+  <div id="bg-stickers" aria-hidden="true"></div>
+
+  <!-- Confetti canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ==================== GATEKEEPER SCREEN ==================== -->
+  <main id="gate-screen" class="gate-screen">
+    <div class="gate-card" id="gate-card">
+      <div class="pill-badge">🚧 PIGGY SECURITY CHECKPOINT 🚧</div>
+
+      <!-- Step 1 -->
+      <section id="gate-step-1" class="gate-step active">
+        <div class="pig-bounce">🐷</div>
+        <h1>WAIT A SECOND...</h1>
+        <p class="gate-sub">
+          This classified website is strictly for <strong>Vibha (a.k.a. Official Piggy)</strong>.
+          Confirm your identity to proceed.
+        </p>
+        <div class="gate-actions">
+          <button id="btn-yes-pig" class="btn btn-primary">Yes, oink oink 🐷</button>
+          <button id="btn-not-pig" class="btn btn-secondary">No, I'm normal</button>
+        </div>
+        <p id="step1-error" class="error-msg" hidden></p>
+      </section>
+
+      <!-- Step 2: Runaway Button -->
+      <section id="gate-step-2" class="gate-step" hidden>
+        <div class="pig-bounce">🏃‍♀️💨</div>
+        <h1>CATCH YOUR GIFT FIRST!</h1>
+        <p id="dodge-taunt" class="gate-sub">
+          Too easy? Okay then, just click the button below to claim your birthday wish.
+        </p>
+        <div class="dodge-arena" id="dodge-arena">
+          <button id="btn-runaway" class="btn btn-primary runaway-btn">
+            Open Birthday Wish 🎁
+          </button>
+        </div>
+        <div class="dodge-counter">Dodges survived: <span id="dodge-count">0</span> / 5</div>
+      </section>
+
+      <!-- Step 3: Oink Meter -->
+      <section id="gate-step-3" class="gate-step" hidden>
+        <div class="pig-bounce">🐽</div>
+        <h1>FINAL CHECK: SAY OINK!</h1>
+        <p class="gate-sub">
+          Tap the snout <strong>5 times</strong> to unlock your annoying birthday HQ. (Sound recommended 🔊)
+        </p>
+        <button id="btn-oink-unlock" class="snout-button" aria-label="Tap to oink">
+          <span class="snout-emoji">🐽</span>
+          <span class="snout-label">TAP TO OINK</span>
+        </button>
+        <div class="progress-wrap">
+          <div class="progress-bar" id="oink-progress-bar"></div>
+        </div>
+        <p class="oink-status"><span id="oink-count">0</span> / 5 Oinks</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MAIN BIRTHDAY SCREEN ==================== -->
+  <div id="main-screen" class="main-screen" hidden>
+    <!-- Sticky Top Chaos Bar -->
+    <header class="chaos-bar">
+      <div class="chaos-brand">🐷 VIBHA'S BIRTHDAY HQ</div>
+      <div class="chaos-controls">
+        <span class="meter-pill">Annoyance: <strong id="annoyance-pct">15%</strong></span>
+        <button id="btn-music-toggle" class="btn btn-small btn-yellow">🔊 Mute Beeper</button>
+        <button id="btn-confetti-spam" class="btn btn-small btn-pink">🎉 Confetti Spam</button>
+      </div>
+    </header>
+
+    <!-- Scrolling Marquee -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>🐷 HAPPY BIRTHDAY VIBHA!</span>
+        <span>🎂 OFFICIALLY OLDER TODAY</span>
+        <span>🎉 OFFICIAL BIRTHDAY ROAST EDITION</span>
+        <span>🐽 CERTIFIED PIGGY ALERT</span>
+        <span>🎉 OINK OINK PARTY TIME</span>
+        <span>🐷 HAPPY BIRTHDAY VIBHA!</span>
+        <span>🎂 OFFICIALLY OLDER TODAY</span>
+        <span>🎉 OFFICIAL BIRTHDAY ROAST EDITION</span>
+        <span>🐽 CERTIFIED PIGGY ALERT</span>
+        <span>🎉 OINK OINK PARTY TIME</span>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero container">
+      <h1 class="hero-title">
+        HAPPY BIRTHDAY, <span class="highlight">VIBHA!</span>
+      </h1>
+      <p class="hero-subtitle">
+        Congratulations on surviving another year while keeping your full-time job as my favorite
+        <strong>annoying Piggy 🐷</strong>.
+      </p>
+
+      <div class="hero-spotlight card-pop">
+        <div class="spotlight-img-wrap">
+          <img src="images/pic3.jpg" alt="Vibha in her pig snout hoodie" class="spotlight-img" />
+          <span class="tape tape-top">EXHIBIT A</span>
+        </div>
+        <div class="spotlight-info">
+          <h2>Exhibit A: Caught in 4K 📸</h2>
+          <p>
+            You literally wore a snout hood. I don't even have to explain why I call you a pig anymore—the
+            evidence speaks for itself.
+          </p>
+          <div class="boop-row">
+            <button id="btn-boop-nose" class="btn btn-primary">🐽 Boop the Snout</button>
+            <span class="boop-counter">Boops: <strong id="boop-count">0</strong></span>
+          </div>
+          <p id="boop-reaction" class="reaction-text">Go ahead, boop it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Evidence Photo Gallery -->
+    <section class="gallery-section container">
+      <div class="section-head">
+        <h2>🐷 The Official Piggy Hall of Fame</h2>
+        <p>Tap any photo to stamp it, trigger confetti, and hear an annoying oink!</p>
+      </div>
+
+      <div class="polaroid-grid" id="polaroid-grid">
+        <article class="polaroid" data-roast="Exhibit A: Literally wearing the uniform. 10/10 piggy energy.">
+          <div class="polaroid-img-box">
+            <img src="images/pic3.jpg" alt="Vibha wearing cute snout hoodie and sunglasses" />
+            <span class="stamp-overlay" hidden></span>
+          </div>
+          <div class="polaroid-caption">
+            <h3>Undercover Piggy 🐽</h3>
+            <p>Hoodie doing 100% of the honesty here.</p>
+          </div>
+        </article>
+
+        <article class="polaroid" data-roast="Exhibit B: Mirror selfie queen... still a pig tho.">
+          <div class="polaroid-img-box">
+            <img src="images/pic1.jpg" alt="Vibha taking a mirror selfie with ID card" />
+            <span class="stamp-overlay" hidden></span>
+          </div>
+          <div class="polaroid-caption">
+            <h3>Main Character Mode 📱</h3>
+            <p>ID card says student, vibe says certified pig.</p>
+          </div>
+        </article>
+
+        <article class="polaroid" data-roast="Exhibit C: Wait, an actual smile?! Rare footage unlocked.">
+          <div class="polaroid-img-box">
+            <img src="images/pic2.jpg" alt="Vibha smiling with glasses and pink scarf" />
+            <span class="stamp-overlay" hidden></span>
+          </div>
+          <div class="polaroid-caption">
+            <h3>Rare Wholesome Pic ✨</h3>
+            <p>Pretending to be innocent on her birthday.</p>
+          </div>
+        </article>
+
+        <article class="polaroid" data-roast="Exhibit D: Aesthetic flower pose, 0% fooling anyone.">
+          <div class="polaroid-img-box">
+            <img src="images/pic4.jpg" alt="Vibha side profile with flower behind ear" />
+            <span class="stamp-overlay" hidden></span>
+          </div>
+          <div class="polaroid-caption">
+            <h3>Fake Aesthetic Era 🌸</h3>
+            <p>Trying to look peaceful before the birthday chaos.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Mini-Game Section -->
+    <section class="minigame-section container">
+      <div class="card-pop minigame-card">
+        <div class="section-head">
+          <h2>🎯 Mini-Game: Catch 6 Runaway Pigs!</h2>
+          <p>Tap the popping piggies to unlock your birthday cake (or be lazy and skip).</p>
+        </div>
+        <div class="game-hud">
+          <span>Score: <strong id="game-score">0</strong> / 6</span>
+          <button id="btn-start-game" class="btn btn-small btn-primary">▶ Start Chaos</button>
+          <button id="btn-skip-game" class="btn btn-small btn-secondary">Skip (I'm lazy 😴)</button>
+        </div>
+        <div class="game-board" id="game-board">
+          <div class="game-placeholder" id="game-placeholder">
+            Press <strong>Start Chaos</strong> to catch the pigs! 🐷
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Cake & Final Friend Card -->
+    <section class="cake-section container" id="cake-section">
+      <div class="card-pop cake-card">
+        <div id="cake-locked-overlay" class="cake-locked">
+          <div class="lock-icon">🔒</div>
+          <h3>Birthday Cake Locked!</h3>
+          <p>Catch 6 pigs above (or hit the lazy skip button) to unlock your cake & wish.</p>
+        </div>
+
+        <div id="cake-unlocked-content" hidden>
+          <h2>🎂 Make a Wish, Piggy!</h2>
+          <p class="cake-hint" id="cake-hint">Tap all 3 candles to blow them out!</p>
+
+          <div class="cake-stage" id="cake-stage">
+            <div class="candles-row" id="candles-row">
+              <button class="candle lit" data-candle="1" aria-label="Blow out candle 1">
+                <span class="flame">🔥</span>
+                <span class="wick"></span>
+                <span class="wax"></span>
+              </button>
+              <button class="candle lit" data-candle="2" aria-label="Blow out candle 2">
+                <span class="flame">🔥</span>
+                <span class="wick"></span>
+                <span class="wax"></span>
+              </button>
+              <button class="candle lit" data-candle="3" aria-label="Blow out candle 3">
+                <span class="flame">🔥</span>
+                <span class="wick"></span>
+                <span class="wax"></span>
+              </button>
+            </div>
+            <div class="cake-top-icing"></div>
+            <div class="cake-tier-1">HAPPY BDAY VIBHA</div>
+            <div class="cake-tier-2">🐷 OINK QUEEN 🐷</div>
+            <div class="cake-plate"></div>
+          </div>
+
+          <button id="btn-blow-all" class="btn btn-secondary btn-small">💨 Blow All Candles</button>
+
+          <!-- Final Friend Wish Card -->
+          <div id="final-wish-card" class="final-wish" hidden>
+            <div class="cert-ribbon">🏆 OFFICIAL FRIENDSHIP CERTIFICATE 🏆</div>
+            <h3>Happy Birthday, Vibha! 🎉</h3>
+            <p>
+              Jokes and pig nicknames aside, I'm genuinely glad to have you as a friend. Thank you for
+              all the laughs, the random chaos, and putting up with me calling you a pig 24/7.
+            </p>
+            <p>
+              Wishing you a year full of good health, happiness, great food, and zero stress. Have the
+              best birthday ever—eat an extra slice of cake! 🍰🤝
+            </p>
+            <div class="cert-footer">
+              <span>Status: <strong>Certified Bestie</strong></span>
+              <span>Nickname: <strong>Piggy Forever 🐷</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      Made exclusively to annoy Vibha on her birthday • 100% Friend Vibes 🐷🎂
+    </footer>
+  </div>
+
+  <!-- Annoying Fake System Toast -->
+  <div id="fake-toast" class="fake-toast" hidden role="status">
+    <div class="toast-header">
+      <span>⚠️ PIGGY-OS ALERT</span>
+      <button id="btn-close-toast" aria-label="Close alert">✕</button>
+    </div>
+    <p id="toast-body">Excess pig energy detected on this screen.</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
